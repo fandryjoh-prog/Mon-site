@@ -498,3 +498,35 @@ footer.site { padding-block: 0 24px; }
 .story .story-text, .story .story-dots, .story .scroll-hint { z-index: 2; }
 .story.static .sp-b { opacity: 1; position: relative; height: 60vh; }
 @media (max-width: 820px) { .story .sp-shade { background: linear-gradient(0deg, rgba(3,10,28,.92) 0%, rgba(3,10,28,.55) 50%, rgba(3,10,28,.2) 100%); } }
+
+/* ---------- Deux métiers, deux sections ---------- */
+.metier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; position: relative; border-top: 1px solid var(--rule); }
+.metier-va { background: #071230; }
+.metier-av { background: #030A1C; }
+.metier-av .metier-photo { order: 2; }
+.metier-photo { position: relative; background-size: cover; background-position: center; min-height: 420px; }
+.metier-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(3,10,28,.55), rgba(3,10,28,.1)), #1B4FD8; background-blend-mode: normal, color; mix-blend-mode: normal; opacity: .9; }
+.metier-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #1B4FD8; mix-blend-mode: color; opacity: .55; }
+.metier-photo::after { background: linear-gradient(0deg, rgba(3,10,28,.6), rgba(3,10,28,.05)); opacity: 1; z-index: 1; }
+.metier-body { padding: clamp(48px, 7vw, 104px) clamp(24px, 6vw, 88px); display: grid; gap: 22px; align-content: center; position: relative; }
+.metier-num { position: absolute; top: clamp(24px, 4vw, 48px); right: clamp(24px, 5vw, 64px); font-family: var(--font-logo); font-weight: 800; font-size: clamp(72px, 9vw, 140px); line-height: 1; color: rgba(124,196,255,.08); }
+.metier-body h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1; letter-spacing: -.04em; font-weight: 400; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.metier-lead { font-size: 19px; max-width: 46ch; color: var(--fg); }
+.metier-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.metier-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.metier-list .ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(124,196,255,.35); color: var(--accent-2); }
+.metier-list .ico svg { width: 20px; height: 20px; }
+.metier-list h3 { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+.metier-list p { font-size: 15px; color: var(--fg-2); margin: 0; }
+.metier-proof { display: flex; flex-wrap: wrap; gap: 8px; }
+.metier-proof span { font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rule); color: var(--fg-2); }
+.metier-logos { display: flex; gap: 12px; flex-wrap: wrap; }
+.metier-logos img { width: 56px; height: 56px; border-radius: 50%; background: #fff; object-fit: contain; padding: 4px; }
+.band.also { padding-block: clamp(48px, 6vw, 80px); }
+.band.also .sec-head { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .metier { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .metier-av .metier-photo { order: 0; }
+  .metier-photo { min-height: 56vw; }
+}
+@media (min-width: 901px) { .metier-photo { position: sticky; top: 0; height: 100vh; height: 100svh; } }
