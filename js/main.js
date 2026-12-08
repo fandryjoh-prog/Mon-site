@@ -124,18 +124,27 @@
     if (next && /^https?:/.test(location.protocol)) next.value = location.origin + location.pathname.replace(/[^/]*$/, '') + 'merci.html';
     var note = $('.form-note', f), btn = f.querySelector('button[type="submit"], .btn');
     f.addEventListener('submit', function (e) {
-      if (!window.fetch || !window.FormData) return;
+      if (f.dataset.native) return;
+      if (f.querySelector('[name="_honey"]').value) { e.preventDefault(); return; }
+      // Hors serveur web (fichier ouvert en local) ou sans fetch : envoi classique.
+      if (!window.fetch || !window.FormData || !/^https?:/.test(location.protocol)) return;
       e.preventDefault();
-      if (f.querySelector('[name="_honey"]').value) return;
       var label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+      var native = function () { f.dataset.native = '1'; HTMLFormElement.prototype.submit.call(f); };
       fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
-        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) === 'false') throw new Error(d.message || 'Erreur'); return d; }); })
-        .then(function () { location.href = next ? next.value : 'merci.html'; })
-        .catch(function () {
-          if (note) { note.className = 'form-note err'; note.textContent = "L'envoi n'a pas abouti. Réessayez, ou écrivez directement à fandry.joh@gmail.com."; }
-          if (btn) { btn.disabled = false; btn.textContent = label; }
-        });
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          var msg = String(res.d && res.d.message || '');
+          if (res.ok && String(res.d.success) !== 'false') { location.href = next ? next.value : 'merci.html'; return; }
+          if (/activat/i.test(msg)) {
+            if (note) { note.className = 'form-note ok'; note.textContent = "Formulaire en cours d'activation : un e-mail « Activate Form » vient d'être envoyé à fandry.joh@gmail.com. Cliquez sur le lien, puis renvoyez votre message."; }
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+            return;
+          }
+          native();
+        })
+        .catch(native);
     });
   })();
 
