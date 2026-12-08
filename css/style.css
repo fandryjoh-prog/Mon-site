@@ -575,3 +575,25 @@ footer.site { padding-block: 0 24px; }
 }
 [data-theme="light"] footer.site { background: #071230; padding-top: 24px; }
 html { transition: background-color .3s; }
+
+/* ---------- Photos plus lumineuses ---------- */
+.hp-travel { filter: contrast(1.05) brightness(1.18) saturate(1.1); }
+.hp-cam { filter: contrast(1.05) brightness(1.35) saturate(1.1); }
+.hero-photos::after { opacity: .28; }
+.hp-tint { background:
+  linear-gradient(90deg, rgba(4,11,34,.72) 0%, rgba(4,11,34,.42) 30%, rgba(4,11,34,0) 52%),
+  linear-gradient(0deg, rgba(3,10,28,.55) 0%, rgba(3,10,28,0) 25%); }
+.hero .wrap .hero-text { text-shadow: 0 2px 18px rgba(3,10,28,.55); }
+.story .stage::after { opacity: .25; }
+.story .sp { filter: brightness(1.15); }
+.story .sp-shade { background: linear-gradient(90deg, rgba(3,10,28,.7) 0%, rgba(3,10,28,.3) 40%, rgba(3,10,28,0) 70%), linear-gradient(0deg, rgba(3,10,28,.5), rgba(3,10,28,0) 35%); }
+.metier-photo { filter: brightness(1.2) saturate(1.1); }
+.metier-photo::before { opacity: .28; }
+.metier-photo::after { background: linear-gradient(0deg, rgba(3,10,28,.35), rgba(3,10,28,0)); }
+.about-photo { filter: brightness(1.2); }
+.about .portrait::after { opacity: .28; }
+@media (max-width: 820px) {
+  .hp-tint { background: linear-gradient(180deg, rgba(4,11,34,.85) 0%, rgba(4,11,34,.6) 50%, rgba(4,11,34,0) 78%, rgba(3,10,28,.35) 100%); }
+  .story .sp-shade { background: linear-gradient(0deg, rgba(3,10,28,.85) 0%, rgba(3,10,28,.4) 50%, rgba(3,10,28,0) 100%); }
+}
+.hero .hello h1, .hero .stat b { text-shadow: none; }

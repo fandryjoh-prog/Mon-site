@@ -139,13 +139,13 @@
       var a = range(p, 0, 0.4), z = ease(range(p, 0.4, 0.55));
       A.style.transform = 'scale(' + (1.05 + a * 0.12 + z * 1.4) + ')';
       A.style.opacity = 1 - range(p, 0.5, 0.56);
-      A.style.filter = 'blur(' + (z * 6) + 'px)';
+      A.style.filter = 'blur(' + (z * 6) + 'px) brightness(1.15)';
       flash.style.opacity = Math.sin(Math.PI * range(p, 0.44, 0.62)) * 0.85;
       /* Photo 2 : elle arrive de loin et se pose */
       var b = ease(range(p, 0.5, 0.75));
       B.style.opacity = range(p, 0.5, 0.58);
       B.style.transform = 'scale(' + (1.35 - b * 0.3 + range(p, 0.75, 1) * 0.06) + ')';
-      B.style.filter = 'blur(' + ((1 - range(p, 0.5, 0.62)) * 8) + 'px) brightness(' + (1 - range(p, 0.86, 1) * 0.35) + ')';
+      B.style.filter = 'blur(' + ((1 - range(p, 0.5, 0.62)) * 8) + 'px) brightness(' + (1.15 - range(p, 0.86, 1) * 0.35) + ')';
       texts.forEach(function (t) { t.classList.toggle('on', p >= +t.dataset.from && p < +t.dataset.to); });
       dots.forEach(function (d, i) { d.classList.toggle('on', i === (p < 0.45 ? 0 : p < 0.85 ? 1 : 2)); });
       if (hint) hint.style.opacity = p > 0.03 ? 0 : 1;
