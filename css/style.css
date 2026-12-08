@@ -640,3 +640,21 @@ html { transition: background-color .3s; }
 [data-theme="light"] .field select option { background: #FFFFFF; color: var(--fg); }
 .field input::placeholder, .field textarea::placeholder { color: var(--fg-2); opacity: .7; }
 .form-note.ok { color: var(--ok); } .form-note.err { color: #FF6B7A; }
+
+/* ===== Logo JF (monogramme argent + vague bleue) ===== */
+.logo.jf { font-family: var(--font-body, "Inter Tight", sans-serif); font-weight: 400; letter-spacing: .01em; gap: 12px; }
+.jf-mark { width: 54px; height: auto; flex: none; overflow: visible; filter: drop-shadow(0 2px 10px rgba(61,139,255,.25)); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.logo.jf:hover .jf-mark { transform: translateX(2px) skewX(-3deg); }
+.jf-s1 { stop-color: #FFFFFF; } .jf-s2 { stop-color: #C3CBD8; } .jf-s3 { stop-color: #EEF2F8; }
+.jf-word { font-size: 22px; line-height: 1; color: var(--fg); }
+.jf-word b { font-weight: 500; color: var(--accent); }
+.jf-stack { display: flex; flex-direction: column; gap: 7px; }
+.jf-tag { font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--fg-2); }
+.jf-foot .jf-mark { width: 92px; }
+.jf-foot .jf-word { font-size: 34px; font-weight: 300; }
+[data-theme="light"] header.top .jf-s1 { stop-color: #3A4D75; }
+[data-theme="light"] header.top .jf-s2 { stop-color: #0B1A3A; }
+[data-theme="light"] header.top .jf-s3 { stop-color: #5C7096; }
+[data-theme="light"] header.top .jf-mark { filter: none; }
+[data-theme="light"] footer.site .jf-word { color: #fff; }
+@media (max-width: 600px) { .jf-mark { width: 44px; } .jf-word { font-size: 19px; } .jf-foot .jf-mark { width: 70px; } .jf-foot .jf-word { font-size: 28px; } .jf-tag { letter-spacing: .22em; } }
