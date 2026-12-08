@@ -117,6 +117,28 @@
     });
   })();
 
+  /* Formulaire de contact : envoi direct par e-mail (FormSubmit), sans quitter la page */
+  (function contactForm() {
+    var f = $('#contactForm'); if (!f) return;
+    var next = f.querySelector('[name="_next"]');
+    if (next && /^https?:/.test(location.protocol)) next.value = location.origin + location.pathname.replace(/[^/]*$/, '') + 'merci.html';
+    var note = $('.form-note', f), btn = f.querySelector('button[type="submit"], .btn');
+    f.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      if (f.querySelector('[name="_honey"]').value) return;
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+      fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) === 'false') throw new Error(d.message || 'Erreur'); return d; }); })
+        .then(function () { location.href = next ? next.value : 'merci.html'; })
+        .catch(function () {
+          if (note) { note.className = 'form-note err'; note.textContent = "L'envoi n'a pas abouti. Réessayez, ou écrivez directement à fandry.joh@gmail.com."; }
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+        });
+    });
+  })();
+
   (function story() {
     var st = $('.story'); if (!st) return;
     if (reduce) { st.classList.add('static'); $$('.st', st).forEach(function (a) { a.classList.add('on'); }); return; }

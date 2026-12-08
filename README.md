@@ -11,7 +11,7 @@ assistant virtuel spécialisé dans le voyage et concepteur audiovisuel.
 | `services.html` | Toutes les offres, pour qui, ce qui est livré, formats de collaboration, FAQ |
 | `realisations.html` | Les 5 émissions GTV, les 3 outils web, le parcours filtrable |
 | `a-propos.html` | Parcours, langues, valeurs, outils |
-| `contact.html` | Coordonnées et formulaire (Netlify Forms) |
+| `contact.html` | Coordonnées et formulaire (envoi par e-mail via FormSubmit) |
 | `merci.html` | Page affichée après l'envoi du formulaire |
 | `404.html` | Page introuvable |
 
@@ -36,9 +36,11 @@ git push -u origin main
 2. Build command : laisser vide. Publish directory : `.` (la racine).
 3. Chaque `git push` met le site à jour automatiquement.
 
-Le formulaire de contact est détecté tout seul par Netlify (attribut `data-netlify="true"`).
-Les messages arrivent dans Netlify → *Forms*. Pour les recevoir par e-mail :
-*Site configuration → Notifications → Form submission notifications*.
+Le formulaire de contact envoie chaque message directement à **fandry.joh@gmail.com**
+grâce au service gratuit FormSubmit (aucune configuration côté hébergeur).
+Au tout premier envoi, FormSubmit envoie un e-mail d'activation à cette adresse :
+cliquer une seule fois sur *Activate Form*. Ensuite, tous les messages arrivent dans la boîte de réception.
+Pour changer d'adresse, modifier l'attribut `action` du formulaire dans `contact.html`.
 
 ## Modifier le contenu
 

@@ -636,3 +636,7 @@ html { transition: background-color .3s; }
 .story::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 70vh; z-index: 4; pointer-events: none; background: linear-gradient(180deg, #030A1C 0%, rgba(3,10,28,.85) 25%, rgba(3,10,28,0) 100%); }
 .story::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 40vh; z-index: 4; pointer-events: none; background: linear-gradient(0deg, #030A1C 0%, rgba(3,10,28,0) 100%); }
 @media (min-width: 821px) { .hp-cam { right: -22%; clip-path: polygon(54.1% 0, 100% 0, 100% 100%, 41% 100%); } }
+[data-theme="light"] .field input, [data-theme="light"] .field select, [data-theme="light"] .field textarea { background: #FFFFFF; color: var(--fg); border-color: #C5D1EA; }
+[data-theme="light"] .field select option { background: #FFFFFF; color: var(--fg); }
+.field input::placeholder, .field textarea::placeholder { color: var(--fg-2); opacity: .7; }
+.form-note.ok { color: var(--ok); } .form-note.err { color: #FF6B7A; }
