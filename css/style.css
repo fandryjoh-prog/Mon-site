@@ -597,3 +597,42 @@ html { transition: background-color .3s; }
   .story .sp-shade { background: linear-gradient(0deg, rgba(3,10,28,.85) 0%, rgba(3,10,28,.4) 50%, rgba(3,10,28,0) 100%); }
 }
 .hero .hello h1, .hero .stat b { text-shadow: none; }
+
+/* =========================================================
+   Transitions entre sections
+   ========================================================= */
+/* L'accueil se fond dans le récit au lieu d'un calque découpé */
+.wipe { display: none; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3,10,28,0) 0%, rgba(3,10,28,.65) 60%, #030A1C 100%); }
+.hero .wrap { will-change: transform, opacity; }
+/* Le récit s'ouvre et se ferme en fondu */
+.story .stage::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #030A1C; opacity: var(--story-fade, 0); }
+.story { height: 360vh; }
+/* Séparateurs doux à la place des filets */
+.band + .band, .metier, .webapps { border-top: 0; }
+.band + .band::before, .metier::before, .webapps::before { content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(124,196,255,.45), transparent); }
+.band { position: relative; }
+.metier-va { background: linear-gradient(180deg, #030A1C 0%, #071230 22%); }
+.metier-av { background: linear-gradient(180deg, #071230 0%, #030A1C 30%); }
+[data-theme="light"] .metier-va { background: linear-gradient(180deg, #030A1C 0%, var(--bg) 16%); }
+[data-theme="light"] .metier-av { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 30%); }
+.webapps { background: linear-gradient(180deg, #030A1C 0%, transparent 30%), radial-gradient(60% 50% at 80% 0%, rgba(61,139,255,.14), transparent 70%); }
+[data-theme="light"] .webapps { background: linear-gradient(180deg, var(--bg-2) 0%, transparent 30%); }
+/* Photos des métiers : ouverture progressive au défilement */
+.metier-photo { clip-path: inset(var(--clip, 0%) round var(--clip-r, 0px)); will-change: clip-path; }
+/* Apparitions : montée, fondu et mise au point, en cascade */
+.will-reveal { opacity: .001; transform: translateY(56px); filter: blur(8px); }
+.revealed { opacity: 1; transform: none; filter: none; transition: opacity 1.1s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1), filter 1.1s cubic-bezier(.16,1,.3,1); }
+.stagger > * { opacity: .001; transform: translateY(40px); filter: blur(6px); }
+.stagger.go > * { opacity: 1; transform: none; filter: none; transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1), filter .9s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i, 0) * 90ms + 120ms); }
+.stagger.go > [data-tilt] { transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1), filter .9s cubic-bezier(.16,1,.3,1), box-shadow .25s, border-color .25s; transition-delay: calc(var(--i, 0) * 90ms + 120ms), calc(var(--i, 0) * 90ms + 120ms), calc(var(--i, 0) * 90ms + 120ms), 0s, 0s; }
+.stagger.done > * { transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .will-reveal, .stagger > * { opacity: 1; transform: none; filter: none; }
+  .metier-photo { clip-path: none; }
+}
+.story::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 70vh; z-index: 4; pointer-events: none; background: linear-gradient(180deg, #030A1C 0%, rgba(3,10,28,.85) 25%, rgba(3,10,28,0) 100%); }
+.story::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 40vh; z-index: 4; pointer-events: none; background: linear-gradient(0deg, #030A1C 0%, rgba(3,10,28,0) 100%); }
+@media (min-width: 821px) { .hp-cam { right: -22%; clip-path: polygon(54.1% 0, 100% 0, 100% 100%, 41% 100%); } }

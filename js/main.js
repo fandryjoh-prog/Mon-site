@@ -147,7 +147,7 @@
       B.style.transform = 'scale(' + (1.35 - b * 0.3 + range(p, 0.75, 1) * 0.06) + ')';
       B.style.filter = 'blur(' + ((1 - range(p, 0.5, 0.62)) * 8) + 'px) brightness(' + (1.15 - range(p, 0.86, 1) * 0.35) + ')';
       texts.forEach(function (t) { t.classList.toggle('on', p >= +t.dataset.from && p < +t.dataset.to); });
-      dots.forEach(function (d, i) { d.classList.toggle('on', i === (p < 0.45 ? 0 : p < 0.85 ? 1 : 2)); });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === (p < 0.45 ? 0 : p < 0.8 ? 1 : 2)); });
       if (hint) hint.style.opacity = p > 0.03 ? 0 : 1;
     }
     addEventListener('scroll', function () { requestAnimationFrame(frame); }, { passive: true });
@@ -162,10 +162,59 @@
     var run = function () {
       var k = Math.min(1, scrollY / innerHeight), m = innerWidth <= 820 ? 0 : 1;
       t.style.transform = 'translateY(' + (k * 18) + '%) scale(' + (1 + k * 0.08) + ')';
-      c.style.transform = 'translateX(' + (-k * 20 * m) + '%)';
-      if (seam) seam.style.transform = 'translateX(' + (-k * 20 * m) + '%)';
+      c.style.transform = 'translateX(' + (-k * 20 * m) + 'vw)';
+      if (seam) seam.style.transform = 'translateX(' + (-k * 20 * m) + 'vw)';
     };
     addEventListener('scroll', function () { requestAnimationFrame(run); }, { passive: true }); run();
+  })();
+
+  /* Cascades : les cartes d'une grille apparaissent l'une après l'autre */
+  (function stagger() {
+    var groups = $$('.apps, .shows, .method, .metier-list, .offers, .formats, .bento, .tools, .contact-cards, .metier-proof, .metier-logos');
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var g = e.target; g.classList.add('go'); io2.unobserve(g);
+        setTimeout(function () { g.classList.add('done'); }, 1400 + g.children.length * 90);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    groups.forEach(function (g) {
+      if (g.getBoundingClientRect().top < innerHeight * 0.9) return;
+      Array.prototype.forEach.call(g.children, function (ch, i) { ch.style.setProperty('--i', i); });
+      g.classList.add('stagger'); io2.observe(g);
+    });
+  })();
+
+  /* Passages : l'accueil s'efface, le récit s'ouvre en fondu, les photos des métiers s'ouvrent */
+  (function passages() {
+    if (reduce) return;
+    var hero = $('.hero'), heroWrap = hero && $('.wrap', hero), story = $('.story'), stage = story && $('.stage', story);
+    var metiers = $$('.metier-photo');
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var run = function () {
+      var vh = innerHeight;
+      if (heroWrap) {
+        var k = clamp(scrollY / (hero.offsetHeight * 0.85));
+        heroWrap.style.transform = 'translateY(' + (-k * 90) + 'px)';
+        heroWrap.style.opacity = 1 - k * 1.1;
+      }
+      if (stage) {
+        var r = story.getBoundingClientRect();
+        var inF = clamp(r.top / vh);                       /* fondu d'entrée */
+        var endP = clamp((-r.top - (r.height - vh * 1.3)) / (vh * 0.3)) * 0.9; /* fondu de sortie */
+        stage.style.setProperty('--story-fade', Math.max(inF * 0.9, endP).toFixed(3));
+      }
+      metiers.forEach(function (ph) {
+        var r = ph.parentNode.getBoundingClientRect();
+        var k = clamp((vh - r.top) / (vh * 0.9));
+        var e = 1 - Math.pow(1 - k, 3);
+        ph.style.setProperty('--clip', ((1 - e) * 14).toFixed(2) + '%');
+        ph.style.setProperty('--clip-r', ((1 - e) * 28).toFixed(1) + 'px');
+      });
+    };
+    addEventListener('scroll', function () { requestAnimationFrame(run); }, { passive: true });
+    addEventListener('resize', run); run();
   })();
 
   (function parallax() {
