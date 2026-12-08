@@ -105,20 +105,11 @@
     if (reduce) { st.classList.add('static'); $$('.st', st).forEach(function (a) { a.classList.add('on'); }); return; }
     var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
     var range = function (p, a, b) { return clamp((p - a) / (b - a)); };
-    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var L = function (svg, n) { return $('[data-l="' + n + '"]', svg); };
-    var A = $('.scene-a', st), B = $('.scene-b', st);
-    var far = L(A, 'far'), mid = L(A, 'mid'), near = L(A, 'near'), stars = L(A, 'stars'), moon = L(A, 'moon'), veil = L(A, 'veil');
-    var path = $('#flight', st), plane = $('#plane', st), len = path.getTotalLength();
-    path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
-    var pins = $$('.pin', st).map(function (g) { var t = +g.dataset.t, pt = path.getPointAtLength(t * len); return { g: g, t: t, x: pt.x, y: pt.y }; });
-    var lens = L(B, 'lens'), orbit = L(B, 'orbit'), film = L(B, 'film'), beamL = L(B, 'beamL'), beamR = L(B, 'beamR');
-    var blades = $$('.blade', st), orbs = $$('.orb', st);
+    var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    var A = $('.sp-a', st), B = $('.sp-b', st), flash = $('.sp-flash', st);
     var texts = $$('.st', st), dots = $$('.story-dots i', st), hint = $('.scroll-hint', st);
     var wipe = $('#wipe'), hero = $('.hero');
-    var tf = function (el, v) { if (el) el.setAttribute('transform', v); };
     var last = -1;
-
     function frame() {
       var r = st.getBoundingClientRect();
       var p = clamp(-r.top / (r.height - innerHeight));
@@ -127,57 +118,23 @@
         wipe.style.transform = 'translateY(' + (78 - k * 78) + '%)';
       }
       if (Math.abs(p - last) < 0.0005) return; last = p;
-
-      /* Scène A : le ciel, l'avion et les nuages */
-      /* Caméra : sur écran étroit, le cadre suit l'avion */
-      var vbW = Math.min(1600, 900 * innerWidth / innerHeight), cam = 0;
-      var a = range(p, 0, 0.36);
-      tf(stars, 'translate(0 ' + (-a * 30) + ')');
-      tf(moon, 'translate(' + (-a * 60) + ' ' + (a * 40) + ')');
-      tf(far, 'translate(0 ' + (a * 30) + ')');
-      tf(mid, 'translate(0 ' + (a * 60) + ')');
-      tf(near, 'translate(0 ' + (a * 120) + ')');
-      var t = ease(range(p, 0.02, 0.34));
-      path.style.strokeDashoffset = len * (1 - t);
-      var pt = path.getPointAtLength(t * len), pt2 = path.getPointAtLength(Math.min(len, t * len + 2));
-      var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
-      if (vbW < 1600) cam = Math.max(0, Math.min(1600 - vbW, pt.x - vbW * 0.55));
-      A.setAttribute('viewBox', cam + ' 0 ' + vbW + ' 900');
-      B.setAttribute('viewBox', (800 - vbW / 2) + ' 0 ' + vbW + ' 900');
-      var cx = cam + vbW / 2, ls = Math.min(1, vbW / 760);
-      tf(plane, 'translate(' + pt.x + ' ' + pt.y + ') rotate(' + ang + ') scale(' + (0.8 + t * 0.5) + ')');
-      pins.forEach(function (o) { var v = clamp((t - o.t) / 0.06); o.g.style.opacity = v; tf(o.g, 'translate(' + o.x + ' ' + o.y + ') scale(' + (0.4 + ease(v) * 0.6) + ')'); });
-      /* Traversée des nuages (zoom) */
-      var v = range(p, 0.34, 0.5), vs = 0.2 + Math.pow(v, 2) * 6;
-      tf(veil, 'translate(' + cx + ' 450) scale(' + vs + ') translate(-800 -450)');
-      veil.style.opacity = p < 0.34 ? 0 : 1 - range(p, 0.5, 0.56);
-      A.style.opacity = 1 - range(p, 0.5, 0.52);
-
-      /* Scène B : l'objectif s'ouvre sur le plateau */
-      B.style.opacity = range(p, 0.48, 0.52);
-      var b = range(p, 0.5, 1), o = ease(range(p, 0.52, 0.72));
-      tf(lens, 'translate(' + (innerWidth >= 1000 ? 960 : 800) + ' ' + (innerWidth < 700 ? 330 : 430) + ') scale(' + ((0.85 + b * 0.25) * ls) + ') translate(-800 -450)');
-      blades.forEach(function (bl) {
-        var ang = (+bl.dataset.a + 22.5) * Math.PI / 180, d = o * 320;
-        tf(bl, 'translate(' + (Math.sin(ang) * d) + ' ' + (-Math.cos(ang) * d) + ') rotate(' + (o * 30) + ' 800 450)');
-      });
-      orbs.forEach(function (g, i) {
-        var an = (i / orbs.length) * Math.PI * 2 + b * Math.PI * 1.4;
-        tf(g, 'translate(' + (800 + Math.cos(an) * 190) + ' ' + (470 + Math.sin(an) * 150) + ') scale(' + (0.4 + o * 0.6) + ')');
-      });
-      tf(film, 'translate(' + (-b * 900) + ' 790)');
-      tf(beamL, 'rotate(' + (-8 + b * 14) + ' 200 -40)');
-      tf(beamR, 'rotate(' + (8 - b * 14) + ' 1400 -40)');
-
-      /* Textes et repères */
-      var active = 0;
-      texts.forEach(function (el, i) { var on = p >= +el.dataset.from && p < +el.dataset.to; el.classList.toggle('on', on); if (on) active = i; });
+      /* Photo 1 : lente poussée de caméra, puis zoom rapide vers la lumière */
+      var a = range(p, 0, 0.4), z = ease(range(p, 0.4, 0.55));
+      A.style.transform = 'scale(' + (1.05 + a * 0.12 + z * 1.4) + ')';
+      A.style.opacity = 1 - range(p, 0.5, 0.56);
+      A.style.filter = 'blur(' + (z * 6) + 'px)';
+      flash.style.opacity = Math.sin(Math.PI * range(p, 0.44, 0.62)) * 0.85;
+      /* Photo 2 : elle arrive de loin et se pose */
+      var b = ease(range(p, 0.5, 0.75));
+      B.style.opacity = range(p, 0.5, 0.58);
+      B.style.transform = 'scale(' + (1.35 - b * 0.3 + range(p, 0.75, 1) * 0.06) + ')';
+      B.style.filter = 'blur(' + ((1 - range(p, 0.5, 0.62)) * 8) + 'px) brightness(' + (1 - range(p, 0.86, 1) * 0.35) + ')';
+      texts.forEach(function (t) { t.classList.toggle('on', p >= +t.dataset.from && p < +t.dataset.to); });
       dots.forEach(function (d, i) { d.classList.toggle('on', i === (p < 0.45 ? 0 : p < 0.85 ? 1 : 2)); });
       if (hint) hint.style.opacity = p > 0.03 ? 0 : 1;
     }
-    var ticking = false;
-    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } };
-    addEventListener('scroll', req, { passive: true }); addEventListener('resize', function () { last = -1; req(); });
+    addEventListener('scroll', function () { requestAnimationFrame(frame); }, { passive: true });
+    addEventListener('resize', function () { last = -1; frame(); });
     frame();
   })();
 

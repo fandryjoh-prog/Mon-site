@@ -487,3 +487,14 @@ footer.site { padding-block: 0 24px; }
   .hp-tint { background: linear-gradient(180deg, rgba(4,11,34,.94) 0%, rgba(4,11,34,.78) 52%, rgba(4,11,34,.05) 80%, rgba(3,10,28,.5) 100%); }
 }
 .hero #fx { opacity: .3; }
+
+/* ---------- Récit au défilement en photos ---------- */
+.story .sp { position: absolute; inset: 0; background-size: cover; background-position: center; will-change: transform, opacity; }
+.story .sp-a { background-position: 60% 50%; }
+.story .sp-b { opacity: 0; background-position: 55% 50%; }
+.story .stage::after { content: ""; position: absolute; inset: 0; background: #1B4FD8; mix-blend-mode: color; opacity: .45; pointer-events: none; z-index: 1; }
+.story .sp-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(3,10,28,.85) 0%, rgba(3,10,28,.45) 45%, rgba(3,10,28,.1) 100%), linear-gradient(0deg, rgba(3,10,28,.7), rgba(3,10,28,0) 40%); }
+.story .sp-flash { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 60% 50%, rgba(233,240,255,.9), rgba(124,196,255,.4) 40%, rgba(3,10,28,0) 75%); opacity: 0; pointer-events: none; }
+.story .story-text, .story .story-dots, .story .scroll-hint { z-index: 2; }
+.story.static .sp-b { opacity: 1; position: relative; height: 60vh; }
+@media (max-width: 820px) { .story .sp-shade { background: linear-gradient(0deg, rgba(3,10,28,.92) 0%, rgba(3,10,28,.55) 50%, rgba(3,10,28,.2) 100%); } }
