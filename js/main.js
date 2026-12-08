@@ -100,6 +100,23 @@
   /* =====================================================
      Défilement narratif de l'accueil : voyage, puis audiovisuel
      ===================================================== */
+  /* Mode jour / nuit, mémorisé dans le navigateur */
+  (function theme() {
+    var btn = $('#themeToggle'); if (!btn) return;
+    var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+    var set = function (t) {
+      if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+      btn.setAttribute('aria-label', t === 'light' ? 'Passer en mode nuit' : 'Passer en mode clair');
+      if (meta) meta.setAttribute('content', t === 'light' ? '#F4F7FD' : '#071230');
+    };
+    set(root.dataset.theme === 'light' ? 'light' : 'dark');
+    btn.addEventListener('click', function () {
+      var t = root.dataset.theme === 'light' ? 'dark' : 'light';
+      set(t);
+      try { localStorage.setItem('johnf-theme', t); } catch (e) {}
+    });
+  })();
+
   (function story() {
     var st = $('.story'); if (!st) return;
     if (reduce) { st.classList.add('static'); $$('.st', st).forEach(function (a) { a.classList.add('on'); }); return; }

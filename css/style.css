@@ -24,7 +24,7 @@
   --font-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
   --font-logo: "Syne", "Helvetica Neue", Arial, sans-serif;
   --radius: 8px;
-  --max: 1200px;
+  --max: 1680px;
   color-scheme: dark;
 }
 
@@ -531,3 +531,47 @@ footer.site { padding-block: 0 24px; }
 }
 @media (min-width: 901px) { .metier-photo { position: sticky; top: 0; height: 100vh; height: 100svh; } }
 .webapps { border-top: 1px solid var(--rule); background: radial-gradient(60% 50% at 80% 0%, rgba(61,139,255,.14), transparent 70%); } .webapps-cta { margin-top: 32px; }
+
+/* ---------- Pleine largeur ---------- */
+.wrap { padding-left: max(clamp(20px, 4vw, 72px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(20px, 4vw, 72px), env(safe-area-inset-right, 0px)); }
+
+/* ---------- Bouton jour / nuit ---------- */
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.theme-toggle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--fg); cursor: pointer; display: grid; place-items: center; transition: border-color .2s, transform .3s; }
+.theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
+.theme-toggle svg { width: 20px; height: 20px; grid-area: 1 / 1; transition: opacity .3s, transform .4s; }
+.theme-toggle .i-moon { opacity: 0; transform: scale(.5); }
+[data-theme="light"] .theme-toggle .i-sun { opacity: 0; transform: scale(.5); }
+[data-theme="light"] .theme-toggle .i-moon { opacity: 1; transform: none; }
+@media (max-width: 1000px) { .top-actions { margin-left: auto; } }
+
+/* ---------- Mode jour ---------- */
+[data-theme="light"] {
+  --bg: #F4F7FD;
+  --bg-2: #E9EFFA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF3FC;
+  --fg: #0A1A45;
+  --fg-2: #4A5A80;
+  --rule: #D3DCEE;
+  --chip: #E3EBFA;
+  --accent: #2F6FE0;
+  --accent-2: #1F5BC7;
+  --metal: linear-gradient(100deg, #0A1A45 0%, #2B4B8F 40%, #0E2256 60%, #3D5E9E 80%, #0A1A45 100%);
+  color-scheme: light;
+}
+[data-theme="light"] body { background: radial-gradient(900px 600px at 85% -10%, rgba(61,139,255,.14), transparent 60%), var(--bg); }
+[data-theme="light"] .card { box-shadow: 0 10px 30px -18px rgba(10,26,69,.25); }
+[data-theme="light"] .metier-va, [data-theme="light"] .metier-av { background: var(--bg); }
+[data-theme="light"] .metier-av { background: var(--bg-2); }
+[data-theme="light"] .metier-num { color: rgba(47,111,224,.10); }
+[data-theme="light"] .webapps { background: radial-gradient(60% 50% at 80% 0%, rgba(61,139,255,.10), transparent 70%); }
+[data-theme="light"] #fx { opacity: .25; }
+/* Les zones en photo, le bandeau d'appel et le pied de page restent sombres */
+[data-theme="light"] .hero, [data-theme="light"] .story, [data-theme="light"] .cta, [data-theme="light"] footer.site {
+  --bg: #071230; --fg: #F2F6FF; --fg-2: #C9D6F2; --rule: rgba(201,214,242,.28); --accent: #3D8BFF; --accent-2: #7CC4FF;
+  --metal: linear-gradient(100deg, #9FB2D6 0%, #FFFFFF 35%, #B8C7E6 55%, #E9F0FF 75%, #A9BBDD 100%);
+  color: var(--fg);
+}
+[data-theme="light"] footer.site { background: #071230; padding-top: 24px; }
+html { transition: background-color .3s; }
