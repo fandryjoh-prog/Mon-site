@@ -530,3 +530,4 @@ footer.site { padding-block: 0 24px; }
   .metier-photo { min-height: 56vw; }
 }
 @media (min-width: 901px) { .metier-photo { position: sticky; top: 0; height: 100vh; height: 100svh; } }
+.webapps { border-top: 1px solid var(--rule); background: radial-gradient(60% 50% at 80% 0%, rgba(61,139,255,.14), transparent 70%); } .webapps-cta { margin-top: 32px; }
