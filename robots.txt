@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://johnf-netlify.netlify.app/sitemap.xml
