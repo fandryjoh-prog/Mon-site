@@ -3,6 +3,8 @@
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var EN = document.documentElement.lang === 'en';
+  var T = function (fr, en) { return EN ? en : fr; };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
@@ -35,7 +37,7 @@
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var txt = btn.getAttribute('data-copy');
-      function done(ok) { btn.textContent = ok ? 'Adresse copiée' : 'Sélectionnez l’adresse ci-dessus'; }
+      function done(ok) { btn.textContent = ok ? T('Adresse copiée', 'Address copied') : T('Sélectionnez l’adresse ci-dessus', 'Select the address above'); }
       try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); }
       catch (e) { done(false); }
     });
@@ -45,7 +47,7 @@
   var greet = $('#greet');
   if (greet) {
     var btns = $$('.langs button'), words = btns.map(function (b) { return b.dataset.w; });
-    var idx = 0, timer = null, auto = true;
+    var idx = Math.max(0, btns.findIndex(function (b) { return b.classList.contains('on'); })), timer = null, auto = true;
     var setOn = function (i) { btns.forEach(function (b, j) { b.classList.toggle('on', j === i); }); };
     var typeWord = function (w, done) {
       if (reduce) { greet.textContent = w; if (done) done(); return; }
@@ -106,7 +108,7 @@
     var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
     var set = function (t) {
       if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
-      btn.setAttribute('aria-label', t === 'light' ? 'Passer en mode nuit' : 'Passer en mode clair');
+      btn.setAttribute('aria-label', t === 'light' ? T('Passer en mode nuit', 'Switch to dark mode') : T('Passer en mode clair', 'Switch to light mode'));
       if (meta) meta.setAttribute('content', t === 'light' ? '#F4F7FD' : '#071230');
     };
     set(root.dataset.theme === 'light' ? 'light' : 'dark');
@@ -130,7 +132,7 @@
       if (!window.fetch || !window.FormData || !/^https?:/.test(location.protocol)) return;
       e.preventDefault();
       var label = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+      if (btn) { btn.disabled = true; btn.textContent = T('Envoi en cours…', 'Sending…'); }
       var native = function () { f.dataset.native = '1'; HTMLFormElement.prototype.submit.call(f); };
       fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
@@ -138,7 +140,7 @@
           var msg = String(res.d && res.d.message || '');
           if (res.ok && String(res.d.success) !== 'false') { location.href = next ? next.value : 'merci.html'; return; }
           if (/activat/i.test(msg)) {
-            if (note) { note.className = 'form-note ok'; note.textContent = "Formulaire en cours d'activation : un e-mail « Activate Form » vient d'être envoyé à fandry.joh@gmail.com. Cliquez sur le lien, puis renvoyez votre message."; }
+            if (note) { note.className = 'form-note ok'; note.textContent = T("Formulaire en cours d'activation : un e-mail « Activate Form » vient d'être envoyé à fandry.joh@gmail.com. Cliquez sur le lien, puis renvoyez votre message.", "This form is being activated: an “Activate Form” e-mail has just been sent to fandry.joh@gmail.com. Click the link, then send your message again."); }
             if (btn) { btn.disabled = false; btn.textContent = label; }
             return;
           }

@@ -14,6 +14,12 @@ assistant virtuel spécialisé dans le voyage et concepteur audiovisuel.
 | `contact.html` | Coordonnées et formulaire (envoi par e-mail via FormSubmit) |
 | `merci.html` | Page affichée après l'envoi du formulaire |
 | `404.html` | Page introuvable |
+| `mentions-legales.html` | Mentions légales et politique de confidentialité |
+| `en/` | Version anglaise de toutes les pages (bouton FR / EN dans l'en-tête) |
+
+Autres éléments : bouton WhatsApp flottant sur toutes les pages, CV téléchargeable
+(`assets/cv/`), image d'aperçu pour les partages (`assets/og-image.png` et `og-image-en.png`),
+données structurées Google (balise JSON-LD dans `index.html`).
 
 Autres : `css/style.css` (styles communs), `js/main.js` (animations), `assets/` (images, favicon),
 `_headers` (cache et sécurité Netlify), `robots.txt`, `sitemap.xml`.
@@ -43,6 +49,10 @@ cliquer une seule fois sur *Activate Form*. Ensuite, tous les messages arrivent 
 Pour changer d'adresse, modifier l'attribut `action` du formulaire dans `contact.html`.
 
 ## Modifier le contenu
+
+Les pages sont générées par `build.py` (non publié dans ce dépôt, conservé à part).
+Si vous modifiez directement un fichier `.html` français, pensez à modifier aussi
+sa copie anglaise dans `en/`.
 
 - Les textes sont directement dans chaque fichier `.html`.
 - Les couleurs sont regroupées en haut de `css/style.css` (bloc `:root`).
