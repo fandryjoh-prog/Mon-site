@@ -63,8 +63,8 @@ sa copie anglaise dans `en/`.
 
 Toutes les photos sont de vraies photographies Unsplash (licence gratuite, usage commercial autorisé), sans aucune personne. Elles sont chargées par lien direct.
 
-Diaporama Voyage : yPSbirjJWzs (Graphic Node), eVKXmfoT_jE (Nicolas Jehly), V_c0mufAr_0 (Rado Rafidinjatovo), 1FKA0bgYeac (Sandy Ravaloniaina), KB9r_hTzyeQ (Johny Goerend), _2VioFUgQVg (Johan Van Wambeke), p9vr45T2scg (Blake Guidry), udOjOT4U-Fk (Solstice Hannan).
+Diaporama Assist (assistant virtuel voyage) : 1stUe3Hz69c (Eugene Chystiakov), i7CK4x3WbqU (Denise Jans), 9qQTUYm4ss4 (JESHOOTS.COM), yPSbirjJWzs (Graphic Node), BeVGrXEktIk (Petr Macháček), LVA3S6isNYQ (CardMapr.nl), KB9r_hTzyeQ (Johny Goerend), KHiSPpwki20 (Swello), QStz1IM5eSg (Taylor Beach), Cg3fyYZMQ58 (Global Residence Index).
 
-Diaporama Audiovisuel : QeCQ16nTvao (Jason Hu), _HL4zktciVg (Keagan Henman), ZEhkny-7w1c (Voyage Pro), na8R4tWL73I (Jakub Żerdzicki), g4m3q3FFK8s (Samuel Ramos), N10auyEVst8 (ShareGrid), 0qLXyEKKPMM (Jakob Owens), 5UdK_9tZIaY (TheRegisti).
+Diaporama Concept (audiovisuel) : QeCQ16nTvao (Jason Hu), _HL4zktciVg (Keagan Henman), ZEhkny-7w1c (Voyage Pro), na8R4tWL73I (Jakub Żerdzicki), g4m3q3FFK8s (Samuel Ramos), N10auyEVst8 (ShareGrid), 0qLXyEKKPMM (Jakob Owens), 5UdK_9tZIaY (TheRegisti).
 
 Adresse de chaque photo : https://unsplash.com/photos/<référence>
