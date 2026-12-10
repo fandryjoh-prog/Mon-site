@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nunito:wght@400;600;700;800&family=Inter+Tight:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -54,29 +54,25 @@
 
 <main id="contenu">
 
-<section class="hero">
-  <div class="hero-photos" aria-hidden="true">
-    <div class="hp hp-travel" style="background-image:url('https://images.unsplash.com/photo-1582046856434-9fc6e52fbd15?auto=format&fit=crop&w=2200&q=80')"></div>
-    <div class="hp hp-cam" style="background-image:url('https://images.unsplash.com/photo-1615228426590-fd01651aff47?auto=format&fit=crop&w=1800&q=80')"></div>
-    <div class="hp-tint"></div>
-    <div class="hp-seam"></div>
+<section class="hero cosmo">
+  <div class="cz-bg" aria-hidden="true">
+    <div class="cz-slide on"><picture><source srcset="assets/img/hero-voyage.webp" type="image/webp"><img src="assets/img/hero-voyage.jpg" alt="" width="1774" height="887" fetchpriority="high" decoding="async"></picture></div>
+    <div class="cz-slide"><picture><source srcset="assets/img/hero-audiovisuel.webp" type="image/webp"><img src="assets/img/hero-audiovisuel.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+    <div class="cz-shade"></div>
   </div>
-  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="side-label" aria-hidden="true">Antananarivo · Madagascar · UTC+3</div>
-    <div class="hero-text">
-      <span class="badge reveal-in">Disponible en freelance, 100 % à distance</span>
-      <div class="stats reveal-in">
-        <div class="stat"><b data-count="3">3</b><span>Ans d'assistance voyage</span></div>
-        <div class="stat"><b data-count="5">5</b><span>Émissions TV créées</span></div>
-        <div class="stat"><b>FR·EN·MG</b><span>Trois langues de travail</span></div>
-      </div>
-      <div class="hello reveal-in d2">
-        <h1><span class="greet" id="greet">Bonjour</span><span class="caret" aria-hidden="true"></span></h1>
-        <div class="langs" role="group" aria-label="Choisir la langue du salut"><button type="button" data-w="Bonjour" class="on">FR</button><button type="button" data-w="Salama">MG</button><button type="button" data-w="Hello">EN</button></div>
-      </div>
-      <p class="intro reveal-in d3"><span>Je suis Fandresena Jaona Rabenandrasana, <strong>assistant virtuel spécialisé dans le voyage</strong> et <strong>concepteur audiovisuel</strong>. Je prends soin de vos voyageurs et de vos clients, et je donne vie à vos idées en images.</span></p>
-      <div class="hero-actions reveal-in d3"><a class="btn" href="#histoire">Découvrir mes métiers</a><a class="btn ghost" href="contact.html">Me contacter</a></div>
+    <div class="cz-card reveal-in">
+      <span class="cz-eyebrow">Disponible en freelance · 100 % à distance</span>
+      <h1 class="cz-word"><span>Voyage</span><span><em>&amp;</em> Image</span></h1>
+      <p class="cz-lead">Je suis Fandresena Jaona Rabenandrasana, <strong>assistant virtuel spécialisé dans le voyage</strong> et <strong>concepteur audiovisuel</strong>. Je prends soin de vos voyageurs et de vos clients, et je donne vie à vos idées en images.</p>
+      <div class="cz-cta"><a class="btn" href="contact.html">Réserver un appel</a><a class="btn ghost" href="#histoire">Découvrir mes métiers</a></div>
+      <div class="cz-switch" role="group" aria-label="Changer l'image de fond"><button type="button" class="on" aria-pressed="true">Voyage</button><button type="button" aria-pressed="false">Audiovisuel</button></div>
+    </div>
+    <div class="cz-stats reveal-in d2">
+      <div><b data-count="3">3</b><span>Ans d'assistance voyage</span></div>
+      <div><b data-count="5">5</b><span>Émissions TV créées</span></div>
+      <div><b data-count="3">3</b><span>Applications web</span></div>
+      <div><b>FR·EN·MG</b><span>Langues de travail</span></div>
     </div>
   </div>
   <svg class="wipe" id="wipe" viewBox="0 0 1600 700" preserveAspectRatio="none" aria-hidden="true">
@@ -86,8 +82,8 @@
 
 <section class="story" id="histoire" aria-label="Mes deux métiers">
   <div class="stage">
-    <div class="sp sp-a" style="background-image:url('https://images.unsplash.com/photo-1774170097146-36e63e89b64a?auto=format&fit=crop&w=2200&q=80')"></div>
-    <div class="sp sp-b" style="background-image:url('https://images.unsplash.com/photo-1769699167687-540cce99f744?auto=format&fit=crop&w=2200&q=80')"></div>
+    <div class="sp sp-a" style="background-image:url('assets/img/hero-voyage.jpg')"></div>
+    <div class="sp sp-b" style="background-image:url('assets/img/hero-audiovisuel.jpg')"></div>
     <div class="sp-shade"></div>
     <div class="sp-flash"></div>
 

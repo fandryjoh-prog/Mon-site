@@ -150,6 +150,20 @@
     });
   })();
 
+  /* Accueil : diaporama voyage / audiovisuel derrière la carte */
+  (function cosmoHero() {
+    var slides = $$('.cz-slide'), btns = $$('.cz-switch button'); if (slides.length < 2) return;
+    var i = 0, timer = null;
+    var show = function (n) {
+      i = n;
+      slides.forEach(function (s, j) { s.classList.toggle('on', j === n); });
+      btns.forEach(function (b, j) { b.classList.toggle('on', j === n); b.setAttribute('aria-pressed', j === n ? 'true' : 'false'); });
+    };
+    var play = function () { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!document.hidden) show((i + 1) % slides.length); }, 7000); };
+    btns.forEach(function (b, j) { b.addEventListener('click', function () { show(j); play(); }); });
+    play();
+  })();
+
   (function story() {
     var st = $('.story'); if (!st) return;
     if (reduce) { st.classList.add('static'); $$('.st', st).forEach(function (a) { a.classList.add('on'); }); return; }
