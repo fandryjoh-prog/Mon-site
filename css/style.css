@@ -760,3 +760,21 @@ html { transition: background-color .3s; }
 @media (prefers-reduced-motion: reduce) { .cz-slide, .cz-slide img { transition: none; } }
 /* récit : mêmes images, même étalonnage */
 .story .sp { filter: saturate(.62) contrast(1.06) brightness(.85); }
+
+/* ===== Accueil plus lumineux et joyeux ===== */
+.cz-slide img { filter: saturate(1.05) contrast(1.03) brightness(1.04); }
+.cz-bg::after { opacity: .06; }
+.cz-shade { background:
+  radial-gradient(ellipse 44% 46% at 50% 47%, rgba(4,12,34,.32), rgba(4,12,34,0) 75%),
+  linear-gradient(180deg, rgba(3,10,28,.55) 0%, rgba(3,10,28,0) 18%, rgba(3,10,28,0) 72%, rgba(3,10,28,.75) 94%, #030A1C 100%); }
+.cz-card { background: linear-gradient(180deg, rgba(10,28,72,.46), rgba(7,18,48,.4)); border-color: rgba(255,255,255,.28); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 24px 60px -30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18); }
+.cz-lead { color: #E3EBFF; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.cz-stats b { filter: drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
+.cz-stats span { color: #E3EBFF; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.story .sp { filter: saturate(1.05) contrast(1.03) brightness(1.04); }
+.story .stage::after { opacity: .08; }
+.cz-card { background: linear-gradient(180deg, rgba(8,22,60,.66), rgba(5,14,40,.6)); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); }
+.cz-eyebrow { color: #BFE3FF; }
+.cz-switch { background: rgba(4,12,34,.35); }
+.cz-switch button { color: #DCE6FF; }
+.hero.cosmo .btn.ghost { background: rgba(4,12,34,.3); }
